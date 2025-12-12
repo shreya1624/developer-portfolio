@@ -1,36 +1,50 @@
-// src/components/cards/ProjectCard.tsx
+"use client";
+
 import React from "react";
+import { motion } from "framer-motion";
+import Button from "@/components/ui/Button";
 
-type Props = {
-  id: string;
+interface ProjectCardProps {
   title: string;
-  summary: string;
+  description: string;
+  image: string;
   tech: string[];
-  image?: string;
-};
+  link?: string;
+}
 
-export default function ProjectCard({ title, summary, tech, image }: Props) {
+export default function ProjectCard({ title, description, image, tech, link }: ProjectCardProps) {
   return (
-    <article className="bg-surface rounded-2xl border border-border p-4 hover:shadow-xl transition-shadow">
-      <div className="h-40 w-full rounded-lg overflow-hidden bg-neutral-800">
-        {image ? <img src={image} alt={title} className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-neutral-500">No image</div>}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.4 }}
+      className="bg-white/3 border border-white/10 rounded-2xl overflow-hidden backdrop-blur-xl shadow-xl"
+    >
+      <div className="h-48 w-full bg-neutral-900 overflow-hidden">
+        <img src={image} alt={title} className="w-full h-full object-cover" />
       </div>
 
-      <div className="mt-4">
-        <h3 className="font-semibold text-lg">{title}</h3>
-        <p className="text-neutral-400 mt-2 text-sm">{summary}</p>
+      <div className="p-6">
+        <h3 className="text-xl font-semibold">{title}</h3>
+        <p className="text-neutral-400 mt-2 text-sm leading-relaxed">{description}</p>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 mt-4">
           {tech.map((t) => (
-            <span key={t} className="text-xs px-2 py-1 bg-white/5 rounded-full">{t}</span>
+            <span key={t} className="px-3 py-1 text-xs rounded-full bg-white/10 text-neutral-200">
+              {t}
+            </span>
           ))}
         </div>
 
-        <div className="mt-4 flex gap-3">
-          <a className="text-sm underline" href="#">Live</a>
-          <a className="text-sm underline" href="#">Code</a>
-        </div>
+        {link && (
+          <a href={link} target="_blank">
+            <Button variant="primary" size="sm" className="mt-5">
+              View Project →
+            </Button>
+          </a>
+        )}
       </div>
-    </article>
+    </motion.div>
   );
 }
